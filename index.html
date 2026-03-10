@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Project-1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="main">
+        <nav>
+            <img src="https://www.chungiyoo.com/img/faces/smile 01.svg" alt="">
+            <h5>SWATI</h5>
+            <audio id="bgMusic" loop>
+                <source src="hbd.mp3" type="audio/mpeg">
+            </audio>
+            <button id="playBtn" onclick="playMusic()" style="cursor: pointer; padding: 8px 16px; background: #ff69b4; color: white; border: none; border-radius: 20px; font-weight: bold;">🎵 Play Music</button>
+        </nav>
+        <div class="part1"></div>
+        <div class="part2">
+            <div class="overlay"></div>
+        </div>
+        <div class="part3"></div>
+        <div class="text-div">
+            <h1>Wishing You</h1>
+            <h1>Very Happy Birthday!</h1>
+        </div>
+        <div class="small-div">
+            <div class="overlay"></div>
+        </div>
+        <div class="vertical-text">
+            <h1>A million Extra wishes to you</h1>
+        </div>
+        <div class="wish-card">
+            <div class="card-content">
+                <h2>HBD, queen! 👑</h2>
+                <p>Live it up, you deserve it!</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Check if mobile device
+        const isMobile = window.innerWidth <= 768;
+
+        // GSAP Timeline for entrance animations
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+        // Set initial states
+        gsap.set(".text-div", { opacity: 0, x: isMobile ? 0 : -100, y: isMobile ? 50 : 0 });
+        gsap.set(".small-div", { opacity: 0, scale: 0.5, rotation: isMobile ? 0 : -15 });
+        gsap.set("nav", { opacity: 0, y: -50 });
+        gsap.set(".wish-card", { opacity: 0, y: 50, scale: 0.8 });
+
+        // Entrance sequence
+        tl.to("nav", {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 0.5
+        })
+            .to(".text-div", {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2
+            }, "-=0.5")
+            .to(".text-div h1", {
+                scale: 1.05,
+                duration: 0.5,
+                yoyo: true,
+                repeat: 1,
+                ease: "elastic.out(1, 0.5)"
+            }, "-=0.3")
+            .to(".small-div", {
+                opacity: 1,
+                scale: 1,
+                rotation: 0,
+                duration: 1.5,
+                ease: "back.out(1.7)"
+            }, "-=1");
+
+        // Wish card entrance - appears after main content
+        tl.to(".wish-card", {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1,
+            ease: "back.out(2)",
+            delay: 0.3
+        });
+
+        // Continuous animations - more subtle on mobile
+        if (!isMobile) {
+            gsap.to(".vertical-text", {
+                y: 50,
+                duration: 3,
+                yoyo: true,
+                repeat: -1,
+                ease: "power1.inOut"
+            });
+        }
+
+        // Text breathing effect
+        gsap.to(".text-div h1:first-child", {
+            scale: isMobile ? 1.03 : 1.05,
+            duration: 2,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+            delay: 2
+        });
+
+        // Small div gentle sway - less on mobile
+        gsap.to(".small-div", {
+            rotation: isMobile ? 1.5 : 3,
+            duration: 4,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+            delay: 3
+        });
+
+        // Image box subtle scale
+        gsap.to(".small-div", {
+            scale: isMobile ? 1.03 : 1.05,
+            duration: 5,
+            yoyo: true,
+            repeat: -1,
+            ease: "power1.inOut",
+            delay: 3.5
+        });
+
+        // Overlay color shift
+        gsap.to(".part2 .overlay", {
+            background: "linear-gradient(135deg, rgba(255, 192, 203, 0.8), rgba(255, 182, 193, 0.6))",
+            duration: 6,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut"
+        });
+
+        // Nav icon pulse
+        gsap.to("nav img", {
+            scale: 1.15,
+            duration: 1.5,
+            yoyo: true,
+            repeat: -1,
+            ease: "power1.inOut",
+            delay: 4
+        });
+
+        // Wish card gentle pulse and glow
+        gsap.to(".wish-card", {
+            scale: 1.05,
+            duration: 2.5,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+            delay: 2,
+            transformOrigin: "center center"
+        });
+
+        gsap.to(".card-content h2", {
+            textShadow: "0 0 20px rgba(255, 105, 180, 0.8), 0 0 30px rgba(255, 20, 147, 0.6)",
+            duration: 2,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+            delay: 2.5
+        });
+
+        // Mobile-specific: Add touch feedback
+        if (isMobile) {
+            document.querySelector('.small-div').addEventListener('touchstart', function () {
+                gsap.to(this, {
+                    scale: 0.95,
+                    duration: 0.2
+                });
+            });
+
+            document.querySelector('.small-div').addEventListener('touchend', function () {
+                gsap.to(this, {
+                    scale: 1,
+                    duration: 0.2
+                });
+            });
+        }
+
+        // Music play function
+        function playMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('playBtn');
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '🔇 Mute Music';
+            } else {
+                audio.pause();
+                btn.textContent = '🎵 Play Music';
+            }
+        }
+    </script>
+</body>
+
+</html>
